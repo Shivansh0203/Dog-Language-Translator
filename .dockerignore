@@ -1,0 +1,41 @@
+
+# Git and editor files
+.git
+.vscode
+.idea
+
+# Python virtual environments
+**/.venv
+**/.venv_lite
+**/venv
+
+# Python cache
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+
+# Credentials
+**/.env
+**/.env.*
+**/password neon.txt
+
+# Training datasets
+ML/dog_emotion/data
+ML/dog_emotion/src
+
+# Heavy ML models
+**/*.keras
+**/*.h5
+**/*.onnx
+
+# Local media and uploads
+backend/media
+backend/uploads
+
+# Logs and temporary files
+**/*.log
+**/*.tmp
+
+# Operating system files
+**/Thumbs.db
+**/.DS_Store

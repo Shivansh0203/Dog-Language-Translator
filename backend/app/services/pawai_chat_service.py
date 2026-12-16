@@ -42,8 +42,7 @@ load_dotenv()
 # ── Reuse the same client the video-analysis service uses ──────────────────
 # We import the module-level client instead of creating a second one.
 # If gemini_services raises at import (missing key) we surface the same error.
-from app.services.gemini_services import client as _gemini_client, MODEL_NAME
-
+from app.services.gemini_services import get_client, MODEL_NAME
 # ── In-process session store ────────────────────────────────────────────────
 # key: str (UUID)  →  value: _ChatSession
 # Protected by a threading.Lock for correctness under multiple Uvicorn workers
@@ -219,7 +218,7 @@ def send_message(
     system_instruction = _build_system_instruction(session.context)
 
     # Reconstruct Chat from full history — this is the stateless-server pattern
-    chat = _gemini_client.chats.create(
+    chat = get_client().chats.create(
         model=MODEL_NAME,
         config=genai_types.GenerateContentConfig(
             system_instruction=system_instruction,

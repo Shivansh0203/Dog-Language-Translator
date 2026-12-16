@@ -326,13 +326,17 @@ submitBtn.addEventListener(
 
         try {
 
-            const protocol =
-                window.location.protocol === "https:"
-                    ? "https:"
-                    : "http:";
+            
+	      const isLocalDev =
+                   window.location.protocol === "http:" &&
+                   ["5500", "5501"].includes(window.location.port);
 
-            const apiBase =
-                `${protocol}//${window.location.hostname}:8000`;
+              const apiBase =
+                  window.PAWAI_API_BASE_URL != null
+                      ? String(window.PAWAI_API_BASE_URL).replace(/\/$/, "")
+                      : (isLocalDev
+                          ? `http://${window.location.hostname}:8000`
+                          : window.location.origin);
 
             const response = await fetch(
                 `${apiBase}/api/mobile/session/${encodeURIComponent(sessionId)}/submit` +
@@ -397,19 +401,25 @@ submitBtn.addEventListener(
 let mobileSocket = null;
 
 
+
 function getWebSocketBaseUrl() {
+    const isLocalDev =
+        window.location.protocol === "http:" &&
+        ["5500", "5501"].includes(window.location.port);
 
-    const protocol =
-        window.location.protocol === "https:"
-            ? "wss:"
-            : "ws:";
+    const apiBase =
+        window.PAWAI_API_BASE_URL != null
+            ? String(window.PAWAI_API_BASE_URL).replace(/\/$/, "")
+            : (isLocalDev
+                ? `http://${window.location.hostname}:8000`
+                : window.location.origin);
 
-    const host =
-        window.location.hostname;
+    const wsBase = new URL(apiBase, window.location.origin);
 
-    const port = "8000";
+    wsBase.protocol =
+        wsBase.protocol === "https:" ? "wss:" : "ws:";
 
-    return `${protocol}//${host}:${port}`;
+    return wsBase.origin;
 }
 
 
@@ -434,10 +444,7 @@ function connectMobileWebSocket() {
         `?role=mobile&token=${encodeURIComponent(sessionToken)}`;
 
 
-    console.log(
-        "Connecting to PawAI WebSocket:",
-        wsUrl
-    );
+    console.log("Connecting to PawAI WebSocket");
 
 
     mobileSocket =

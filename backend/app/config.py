@@ -7,6 +7,17 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
+    # Cloud media storage configuration
+    media_storage_backend: str = "local"
+    supabase_url: str = ""
+    supabase_secret_key: str = ""
+    supabase_storage_bucket: str = "pawai-media"
+
+    # Resource limits
+    max_upload_mb: int = 20
+    max_video_duration_seconds: int = 30
+    max_user_storage_mb: int = 50
+
     database_url: str = "postgresql+psycopg://pawai_user:pawai_password@localhost:5432/pawai"
     test_database_url: str = "postgresql+psycopg://pawai_user:pawai_password@localhost:5432/pawai_test"
 

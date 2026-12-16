@@ -584,17 +584,22 @@ function emotionToBehavior(e) {
 // API base URL — mirrors the logic inside api.js so the media
 // fetch goes to the same origin the session cookie was issued on.
 // ----------------------------------------------------------------
+
+
 function getApiBase() {
     if (window.PAWAI_API_BASE_URL != null) {
         return String(window.PAWAI_API_BASE_URL).replace(/\/$/, "");
     }
+
     const isLocalDev =
-        (location.hostname === "localhost" || location.hostname === "127.0.0.1") &&
-        location.port !== "8080";
+        location.protocol === "http:" &&
+        ["5500", "5501"].includes(location.port);
+
     return isLocalDev
-        ? "http://" + location.hostname + ":8000"
+        ? `http://${location.hostname}:8000`
         : location.origin;
 }
+
 
 // ----------------------------------------------------------------
 // Read sessionStorage

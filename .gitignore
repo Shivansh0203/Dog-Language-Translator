@@ -87,3 +87,7 @@ media/
 *.sqlite3
 # Local HTTPS certificates
 certs/
+
+backend/password neon.txt
+
+.venv_lite/

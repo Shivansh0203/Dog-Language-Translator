@@ -236,19 +236,19 @@
   // Override by setting `window.PAWAI_API_BASE_URL` in a <script> tag
   // before this file loads, e.g. when deploying frontend and backend to
   // different hosts.
+  
   const configuredBase = global.PAWAI_API_BASE_URL;
-  const isHttpPage = global.location.protocol === "http:" || global.location.protocol === "https:";
+
   const isLocalDevFrontend =
-  isHttpPage &&
-  ["5500", "5501"].includes(global.location.port);
+    global.location.protocol === "http:" &&
+    ["localhost", "127.0.0.1"].includes(global.location.hostname) &&
+    ["5500", "5501"].includes(global.location.port);
+
   const API_BASE_URL = configuredBase !== undefined
     ? String(configuredBase).replace(/\/$/, "")
-    // Keep localhost and 127.0.0.1 aligned. They are different sites for
-    // SameSite cookies, so changing hosts between the static frontend and
-    // API would make the browser omit the HttpOnly session on /auth/me.
     : (isLocalDevFrontend
-      ? `http://${global.location.hostname}:8000`
-      : `http://${global.location.hostname}:8000`);
+        ? `http://${global.location.hostname}:8000`
+        : global.location.origin);
      
   /**
    * Error thrown for any non-2xx response or network failure.
